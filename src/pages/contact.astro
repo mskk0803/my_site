@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactForm from '../components/ContactForm.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+---
+
+<BaseLayout
+  title="Contact"
+  description="お問い合わせフォームおよび SNS リンクのご案内ページです。"
+>
+  <div class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+    <header class="border-b border-stone-200 pb-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-wider text-teal-700">Contact</p>
+      <h1 class="mt-2 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">
+        お問い合わせ・SNS
+      </h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-stone-600">
+        制作実績に関するご質問、技術的な情報交換、お仕事のご相談などは下記フォームまたは SNS アカウントよりご連絡ください。
+      </p>
+    </header>
+
+    <section class="mt-10" aria-labelledby="sns-heading">
+      <h2 id="sns-heading" class="text-lg font-bold text-stone-900">SNS / アカウント</h2>
+      <div class="mt-4">
+        <SocialLinks variant="cards" />
+      </div>
+    </section>
+
+    <section class="mt-10" aria-label="お問い合わせフォーム">
+      <ContactForm />
+    </section>
+  </div>
+</BaseLayout>

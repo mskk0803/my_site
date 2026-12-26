@@ -1,0 +1,149 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkCard from '../components/WorkCard.astro';
+import BlogCard from '../components/BlogCard.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { PROFILE } from '../data/profile';
+import { getFeaturedWorks, getPublishedPosts } from '../utils/content';
+import { withBase } from '../utils/url';
+
+const featuredWorks = await getFeaturedWorks(3);
+const latestPosts = (await getPublishedPosts()).slice(0, 3);
+---
+
+<BaseLayout>
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b border-stone-200/80 bg-hero-grid">
+    <div
+      class="pointer-events-none absolute inset-0 bg-gradient-to-b from-teal-50/60 via-stone-50/70 to-stone-50"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-24">
+      <div class="max-w-3xl">
+        <div
+          class="inline-flex items-center gap-2 rounded-full border border-teal-200/80 bg-white/90 px-3.5 py-1 text-xs font-medium text-teal-800 shadow-2xs"
+        >
+          <span class="h-2 w-2 rounded-full bg-teal-600" aria-hidden="true"></span>
+          <span>{PROFILE.availability}</span>
+        </div>
+
+        <h1
+          class="mt-6 text-3xl font-bold tracking-tight text-stone-900 sm:text-5xl sm:leading-[1.18]"
+        >
+          {PROFILE.headline}
+        </h1>
+
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-stone-600 sm:text-lg">
+          {PROFILE.summary}
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={withBase('/works')}
+            class="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-teal-800"
+          >
+            <span>制作実績を見る</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href={withBase('/about')}
+            class="inline-flex items-center gap-2 rounded-xl border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-stone-800 transition hover:border-stone-400 hover:bg-stone-100"
+          >
+            <span>プロフィール</span>
+          </a>
+          <a
+            href={withBase('/contact')}
+            class="inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-teal-800 transition hover:bg-teal-50"
+          >
+            <span>お問い合わせ</span>
+          </a>
+        </div>
+
+        <div class="mt-8 pt-2">
+          <SocialLinks variant="compact" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Works -->
+  <section class="mx-auto max-w-5xl px-4 pt-16 sm:px-6 sm:pt-20" aria-labelledby="works-heading">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-teal-700">
+          Selected Works
+        </p>
+        <h2 id="works-heading" class="mt-1 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+          制作実績
+        </h2>
+      </div>
+      <a
+        href={withBase('/works')}
+        class="inline-flex items-center gap-1 text-sm font-semibold text-teal-700 transition hover:text-teal-900"
+      >
+        <span>すべて見る</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {featuredWorks.map((work) => <WorkCard work={work} />)}
+    </div>
+  </section>
+
+  <!-- Latest Blog Posts -->
+  <section class="mx-auto max-w-5xl px-4 pt-16 sm:px-6 sm:pt-20" aria-labelledby="blog-heading">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-teal-700">
+          Latest Articles
+        </p>
+        <h2 id="blog-heading" class="mt-1 text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
+          最新ブログ記事
+        </h2>
+      </div>
+      <a
+        href={withBase('/blog')}
+        class="inline-flex items-center gap-1 text-sm font-semibold text-teal-700 transition hover:text-teal-900"
+      >
+        <span>記事一覧へ</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="mt-8 grid gap-4">
+      {latestPosts.map((post) => <BlogCard post={post} />)}
+    </div>
+  </section>
+
+  <!-- Contact CTA -->
+  <section class="mx-auto max-w-5xl px-4 pt-16 sm:px-6 sm:pt-20" aria-labelledby="cta-heading">
+    <div
+      class="rounded-3xl border border-stone-200 bg-stone-900 px-6 py-10 text-stone-50 sm:px-10 sm:py-12"
+    >
+      <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div class="max-w-xl">
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-teal-300">
+            Get in Touch
+          </p>
+          <h2 id="cta-heading" class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+            お気軽にご連絡ください
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-stone-300 sm:text-base">
+            制作物についてのご質問、技術的な情報交換、お仕事のご相談などは Contact ページまたは SNS からお待ちしております。
+          </p>
+        </div>
+        <div class="shrink-0">
+          <a
+            href={withBase('/contact')}
+            class="inline-flex items-center gap-2 rounded-xl bg-teal-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-teal-500"
+          >
+            <span>お問い合わせページへ</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

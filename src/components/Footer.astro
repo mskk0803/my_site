@@ -1,0 +1,58 @@
+---
+import { NAV_ITEMS, SITE } from '../data/site';
+import { withBase } from '../utils/url';
+import SocialLinks from './SocialLinks.astro';
+
+const currentYear = new Date().getFullYear();
+const yearLabel =
+  currentYear > SITE.copyrightStartYear
+    ? `${SITE.copyrightStartYear}–${currentYear}`
+    : `${SITE.copyrightStartYear}`;
+---
+
+<footer class="mt-20 border-t border-stone-200 bg-white">
+  <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+    <div class="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+      <div class="max-w-sm space-y-3">
+        <a
+          href={withBase('/')}
+          class="inline-flex items-center gap-2.5 text-base font-bold tracking-tight text-stone-900"
+        >
+          <span
+            class="flex h-7 w-7 items-center justify-center rounded-lg bg-teal-700 text-xs font-bold text-stone-50"
+            aria-hidden="true"
+          >
+            M
+          </span>
+          <span>{SITE.title}</span>
+        </a>
+        <p class="text-sm leading-relaxed text-stone-600">{SITE.description}</p>
+        <div class="pt-1">
+          <SocialLinks variant="compact" />
+        </div>
+      </div>
+
+      <nav aria-label="フッターナビゲーション">
+        <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-stone-400">Pages</p>
+        <ul class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-stone-600">
+          {
+            NAV_ITEMS.map((item) => (
+              <li>
+                <a href={withBase(item.href)} class="transition hover:text-teal-700">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+
+    <div
+      class="mt-10 flex flex-col gap-2 border-t border-stone-100 pt-6 text-xs text-stone-500 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>&copy; {yearLabel} {SITE.author}. All rights reserved.</p>
+      <p>Built with Astro, TypeScript &amp; Tailwind CSS.</p>
+    </div>
+  </div>
+</footer>

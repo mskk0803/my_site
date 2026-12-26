@@ -86,6 +86,9 @@ my_site/
 │   ├── layouts/
 │   │   ├── BaseLayout.astro     # HTML 骨格・SEO/OGP・Header/Footer
 │   │   └── ArticleLayout.astro  # Works / Blog 詳細ページ用レイアウト
+│   ├── utils/
+│   │   ├── url.ts               # BASE_URL 解決・アクティブ判定・日付整形
+│   │   └── content.ts           # Works / Blog 取得・下書き除外・並び替え
 │   ├── pages/
 │   │   ├── index.astro
 │   │   ├── about.astro
@@ -179,10 +182,15 @@ Astro Content Collections（`src/content.config.ts`）で以下のスキーマ�
 
 ---
 
-## 8. 未決定事項（実装前に確定したい項目）
+## 8. 設定確定項目・今後のカスタマイズ項目
 
-- [ ] サイトタイトル・キャッチコピー・著者名
-- [ ] GitHub ユーザー名および公開 URL 形態（ユーザーサイト / プロジェクトサイト / カスタムドメイン）
-- [ ] デザインの雰囲気・カラーパレット（例: ミニマル白基調、モノトーン＋アクセントカラー等）
-- [ ] 掲載する SNS リンク一覧（GitHub / X / Zenn / Qiita など）
-- [ ] お問い合わせフォームの送信方式（Formspree / Web3Forms / Google Forms / SNS・メールのみ）
+### 確定・反映済み
+- [x] GitHub ユーザー名および公開 URL 形態: `mskk0803` / プロジェクトサイト（`https://mskk0803.github.io/my_site/`、`base: '/my_site'`）
+- [x] サイトタイトル・著者名の初期値: `mskk0803 — Portfolio & Blog`（`src/data/site.ts` / `src/data/profile.ts` で随時変更可能）
+- [x] デザインの雰囲気・カラーパレット: 温かみのあるニュートラル背景（`stone-50`）＋深いティールアクセント（`teal-700`）
+- [x] お問い合わせフォーム方式: 静的サイト向け外部フォームエンドポイント方式（`src/data/profile.ts` の `contact.formEndpoint` 設定で即時有効化、未設定時は案内＋SNS 導線を表示）
+
+### 今後必要に応じてカスタマイズする項目
+- [ ] プロフィール詳細・SNS リンク追加（X / Zenn 等）を `src/data/profile.ts` に反映
+- [ ] `src/data/profile.ts` の `contact.formEndpoint` に Formspree 等のフォーム URL を設定
+- [ ] サンプルの制作実績・ブログ記事を実データに差し替え・追記

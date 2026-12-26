@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mskk0803.github.io/my_site/sitemap-index.xml
