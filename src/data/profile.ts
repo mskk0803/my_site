@@ -60,13 +60,13 @@ export const PROFILE = {
       period: '2025',
       title: 'Web 開発とイラスト・創作活動の継続',
       description:
-        'TypeScript を用いた個人ツール開発と並行して、デジタルイラストやビジュアル制作に取り組む。',
+        'Ruby やTypeScript を用いた個人開発に取り組む。',
     },
     {
       period: '2024',
       title: '開発スタック・制作基盤の学習',
       description:
-        'モダン Web 開発の基礎やコンポーネント設計、バージョン管理を習得し、個人制作を本格化。',
+        '個人制作を開始。',
     },
   ] satisfies readonly TimelineItem[],
   /**
