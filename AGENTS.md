@@ -4,15 +4,13 @@
 
 ## 1. プロジェクト概要
 
-- **目的**: 個人ポートフォリオ兼ブログサイト
+- **目的**: 個人ポートフォリオサイト（プログラミング制作物・イラスト・その他創作の展示）
 - **技術スタック**: Astro / TypeScript / Tailwind CSS
-- **配信方式**: 静的サイト生成（SSG）による GitHub Pages ホスティング
+- **配信方式**: 静的サイト生成（SSG）による GitHub Pages ホスティング（`https://mskk0803.github.io/my_site/`）
 - **主要ページ**:
-  - トップページ（ヒーロー・概要・最新コンテンツへの導線）
-  - プロフィール / About
-  - 制作実績 / Works（一覧・詳細）
-  - ブログ / Blog（一覧・記事詳細）
-  - お問い合わせ / Contact・SNS リンク
+  - トップページ（ヒーロー・ジャンル導線・イラストギャラリー抜粋・開発/その他創作ピックアップ・SNS リンク）
+  - 制作物・作品 / Works（`programming` / `illustration` / `other` のジャンル別タブ切替一覧・作品詳細）
+  - プロフィール / About（自己紹介・SNS リンク・スキル・活動履歴）
 
 ## 2. 参照ドキュメント
 
@@ -25,11 +23,9 @@
 
 ## 3. 開発コマンド（標準構成）
 
-Astro プロジェクト初期化後は、以下のコマンドを標準として使用します。
-
 ```bash
 npm install          # 依存関係のインストール
-npm run dev          # ローカル開発サーバー起動
+npm run dev          # ローカル開発サーバー起動（http://localhost:4321/my_site/）
 npm run build        # 本番用静的ビルド（dist/ に出力）
 npm run preview      # ビルド済み成果物のローカル確認
 npx astro check      # Astro / TypeScript 型チェック
@@ -45,15 +41,16 @@ npx astro check      # Astro / TypeScript 型チェック
 ├── docs/
 │   ├── design.md        # 設計書
 │   └── tasks.md         # 実装タスク・進捗
-├── public/              # 静的アセット（favicon, robots.txt 等）
+├── public/              # 静的アセット（favicon, og-default.png, robots.txt 等）
 ├── src/
-│   ├── assets/          # 最適化対象の画像等（astro:assets 用）
+│   ├── assets/works/    # 最適化対象の作品画像（astro:assets 用）
 │   ├── components/      # 再利用可能な UI コンポーネント
-│   ├── content/         # Content Collections（works, blog）
-│   ├── data/            # プロフィール・SNSリンク等の構造化データ
+│   ├── content/works/   # Content Collections（works）
+│   ├── data/            # サイト情報・プロフィール・ジャンル定義・SNS リンク
 │   ├── layouts/         # 共通ページレイアウト
 │   ├── pages/           # ルーティングに対応するページ
-│   └── styles/          # グローバル CSS / Tailwind 設定
+│   ├── styles/          # グローバル CSS / Tailwind 設定
+│   └── utils/           # BASE_URL 解決・コンテンツ取得ユーティリティ
 └── .github/
     └── workflows/       # GitHub Pages デプロイ用ワークフロー
 ```
@@ -62,21 +59,21 @@ npx astro check      # Astro / TypeScript 型チェック
 
 ### Astro / 静的サイト制約
 - GitHub Pages 向けの **完全静的出力**（`output: 'static'`）を前提とします。サーバーサイド実行（SSR・API ルート）に依存する実装は行わないでください。
-- お問い合わせフォームは静的サイトから利用可能な外部フォームサービス（Formspree 等）またはメール・SNS リンク方式を採用します。
-- GitHub Pages のプロジェクトページ（サブパス配信）になる可能性を考慮し、内部リンクやアセット参照は `import.meta.env.BASE_URL` や Astro の設定（`site` / `base`）と整合する形にしてください。
-- 不要なクライアント側 JavaScript を増やさず、インタラクションが必要な箇所のみ最小限の `<script>` または Island を使用してください。
+- お問い合わせフォームやブログ機能は持たず、外部連絡・発信はトップ・About・フッターの SNS リンクへ集約します。
+- GitHub Pages のプロジェクトページ（`base: '/my_site'`）でのサブパス配信を前提に、内部リンクやアセット参照は `src/utils/url.ts` の `withBase()` を通して記述してください。
+- 不要なクライアント側 JavaScript を増やさず、インタラクションが必要な箇所（モバイルメニュー、Works ジャンルタブ切替、画像拡大ダイアログ）のみ最小限の `<script>` を使用してください。
 
 ### TypeScript
 - `strict` モードを前提とし、`any` の使用は避けてください。
-- コンテンツ（Works / Blog）は Astro Content Collections のスキーマ（Zod）で型安全に管理してください。
+- 作品データ（Works）は Astro Content Collections のスキーマ（Zod）で型安全に管理してください。
 
 ### スタイリング・UI
 - スタイリングは原則 Tailwind CSS のユーティリティクラスを使用してください。
-- モバイルファーストでレスポンシブ対応を行ってください。
-- セマンティックな HTML（`header`, `nav`, `main`, `article`, `footer`, 適切な見出し階層 `h1`〜`h3`）とアクセシビリティ（`alt` 属性、フォーカス可視化、コントラスト比）を守ってください。
+- **モノトーン（白・黒・グレー）基調のギャラリーデザイン**を維持し、イラストや制作物そのものの色彩が主役になるようにしてください。
+- モバイルファーストでレスポンシブ対応を行い、セマンティックな HTML とアクセシビリティ（`alt` 属性、フォーカス可視化、コントラスト比）を守ってください。
 
 ### セキュリティ・リポジトリ管理
-- API キー、メールアドレス以外の個人情報、フォーム管理用の秘密トークン等をリポジトリにコミットしないでください。
+- API キー、非公開の個人情報、秘密トークン等をリポジトリにコミットしないでください。
 - 公開して問題ない情報のみを `src/data/` や `src/content/` に記載してください。
 
 ## 6. 作業の進め方

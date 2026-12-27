@@ -6,11 +6,11 @@ interface Props {
   title: string;
   description: string;
   publishedAt: Date;
-  updatedAt?: Date;
   tags?: readonly string[];
   backHref: string;
   backLabel: string;
   categoryLabel: string;
+  mediaFirst?: boolean;
   ogImage?: string;
 }
 
@@ -18,20 +18,20 @@ const {
   title,
   description,
   publishedAt,
-  updatedAt,
   tags = [],
   backHref,
   backLabel,
   categoryLabel,
+  mediaFirst = false,
   ogImage,
 } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description} ogType="article" ogImage={ogImage}>
-  <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
     <a
       href={withBase(backHref)}
-      class="inline-flex items-center gap-1.5 text-sm font-medium text-stone-500 transition hover:text-teal-700"
+      class="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-500 transition hover:text-neutral-900"
     >
       <svg
         class="h-4 w-4"
@@ -46,32 +46,27 @@ const {
       <span>{backLabel}</span>
     </a>
 
-    <header class="mt-6 border-b border-stone-200 pb-8">
-      <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-stone-500">
-        <span class="rounded-full bg-teal-50 px-2.5 py-1 text-teal-800">{categoryLabel}</span>
+    {mediaFirst && <slot name="media" />}
+
+    <header class="mt-6 border-b border-neutral-200 pb-8">
+      <div class="flex flex-wrap items-center gap-3 text-xs font-medium text-neutral-500">
+        <span class="rounded-full bg-neutral-900 px-3 py-1 text-white">{categoryLabel}</span>
         <time datetime={publishedAt.toISOString()} class="font-mono">
-          公開: {formatDate(publishedAt)}
+          {formatDate(publishedAt)}
         </time>
-        {
-          updatedAt && (
-            <time datetime={updatedAt.toISOString()} class="font-mono">
-              更新: {formatDate(updatedAt)}
-            </time>
-          )
-        }
       </div>
 
-      <h1 class="mt-4 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">
+      <h1 class="mt-4 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">
         {title}
       </h1>
-      <p class="mt-4 text-base leading-relaxed text-stone-600">{description}</p>
+      <p class="mt-3 text-base leading-relaxed text-neutral-600">{description}</p>
 
       {
         tags.length > 0 && (
           <ul class="mt-5 flex flex-wrap gap-2" aria-label="タグ">
             {tags.map((tag) => (
-              <li class="rounded-md border border-stone-200 bg-white px-2.5 py-1 text-xs font-medium text-stone-600">
-                #{tag}
+              <li class="rounded-md border border-neutral-200 bg-white px-2.5 py-1 text-xs font-medium text-neutral-600">
+                {tag}
               </li>
             ))}
           </ul>
@@ -81,16 +76,16 @@ const {
       <slot name="header-extra" />
     </header>
 
-    <slot name="media" />
+    {!mediaFirst && <slot name="media" />}
 
-    <div class="prose prose-stone mt-10 max-w-none prose-headings:scroll-mt-24 prose-a:underline-offset-4">
+    <div class="prose prose-neutral mt-10 max-w-none prose-headings:scroll-mt-24 prose-a:underline-offset-4">
       <slot />
     </div>
 
-    <div class="mt-14 border-t border-stone-200 pt-8">
+    <div class="mt-14 border-t border-neutral-200 pt-8">
       <a
         href={withBase(backHref)}
-        class="inline-flex items-center gap-2 rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-sm font-medium text-stone-700 transition hover:border-teal-700/40 hover:bg-teal-50/60 hover:text-teal-800"
+        class="inline-flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-4 py-2.5 text-sm font-medium text-neutral-700 transition hover:border-neutral-900 hover:bg-neutral-900 hover:text-white"
       >
         <svg
           class="h-4 w-4"

@@ -1,92 +1,151 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import WorkCard from '../../components/WorkCard.astro';
+import { WORK_CATEGORIES } from '../../data/categories';
 import { getPublishedWorks } from '../../utils/content';
 
 const works = await getPublishedWorks();
-const allTags = Array.from(new Set(works.flatMap((work) => work.data.tags))).sort();
+const groupedWorks = WORK_CATEGORIES.map((category) => ({
+  ...category,
+  items: works.filter((work) => work.data.category === category.id),
+}));
 ---
 
 <BaseLayout
   title="Works"
-  description="これまでに制作した Web サイト・アプリケーション・テンプレートなどの制作実績一覧です。"
+  description="プログラミングで作った制作物、描いたイラスト、その他創作物をジャンル別に展示しています。"
 >
   <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
-    <header class="border-b border-stone-200 pb-8">
-      <p class="font-mono text-xs font-semibold uppercase tracking-wider text-teal-700">Works</p>
-      <h1 class="mt-2 text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl">制作実績</h1>
-      <p class="mt-3 max-w-2xl text-base leading-relaxed text-stone-600">
-        設計から実装・公開まで取り組んだプロジェクトをまとめています。タグから絞り込むこともできます。
+    <header class="border-b border-neutral-200 pb-8">
+      <p class="font-mono text-xs font-semibold uppercase tracking-wider text-neutral-400">Works</p>
+      <h1 class="mt-2 text-3xl font-bold tracking-tight text-neutral-900 sm:text-4xl">制作物・作品</h1>
+      <p class="mt-3 max-w-2xl text-base leading-relaxed text-neutral-600">
+        プログラミングで作ったもの、描いたイラスト、その他創作物をジャンルごとにまとめています。
       </p>
 
-      {
-        allTags.length > 0 && (
-          <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="技術タグで絞り込み">
+      <!-- Genre Tabs -->
+      <div
+        class="mt-6 flex flex-wrap gap-2"
+        role="tablist"
+        aria-label="作品ジャンル切り替え"
+      >
+        <button
+          type="button"
+          role="tab"
+          data-category-tab="all"
+          aria-selected="true"
+          class="category-tab rounded-full border border-neutral-900 bg-neutral-900 px-4 py-2 text-xs font-semibold text-white transition"
+        >
+          すべて ({works.length})
+        </button>
+        {
+          groupedWorks.map((group) => (
             <button
               type="button"
-              data-work-tag="all"
-              aria-pressed="true"
-              class="work-filter-btn rounded-full border border-teal-700 bg-teal-700 px-3.5 py-1.5 text-xs font-semibold text-white transition"
+              role="tab"
+              data-category-tab={group.id}
+              aria-selected="false"
+              class="category-tab rounded-full border border-neutral-200 bg-white px-4 py-2 text-xs font-medium text-neutral-700 transition hover:border-neutral-900 hover:text-neutral-900"
             >
-              すべて ({works.length})
+              {group.label} ({group.items.length})
             </button>
-            {allTags.map((tag) => (
-              <button
-                type="button"
-                data-work-tag={tag}
-                aria-pressed="false"
-                class="work-filter-btn rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-xs font-medium text-stone-700 transition hover:border-teal-700/40 hover:text-teal-800"
-              >
-                {tag}
-              </button>
-            ))}
-          </div>
-        )
-      }
+          ))
+        }
+      </div>
     </header>
 
-    {
-      works.length > 0 ? (
-        <div id="works-grid" class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {works.map((work) => (
-            <div data-work-item data-tags={work.data.tags.join(',')}>
-              <WorkCard work={work} />
+    <div class="mt-12 space-y-16">
+      {
+        groupedWorks.map((group) => (
+          <section
+            data-category-section={group.id}
+            aria-labelledby={`heading-${group.id}`}
+            class="scroll-mt-24"
+          >
+            <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-neutral-200/80 pb-4">
+              <div>
+                <p class="font-mono text-xs uppercase tracking-wider text-neutral-400">
+                  {group.enLabel}
+                </p>
+                <h2
+                  id={`heading-${group.id}`}
+                  class="mt-1 text-xl font-bold tracking-tight text-neutral-900 sm:text-2xl"
+                >
+                  {group.label}
+                </h2>
+              </div>
+              <p class="text-xs text-neutral-500">{group.description}</p>
             </div>
-          ))}
-        </div>
-      ) : (
-        <p class="mt-10 rounded-2xl border border-stone-200 bg-white p-8 text-center text-sm text-stone-600">
-          制作実績は現在準備中です。
-        </p>
-      )
-    }
+
+            {group.items.length > 0 ? (
+              <div
+                class:list={[
+                  'mt-7 grid gap-6',
+                  group.id === 'illustration'
+                    ? 'sm:grid-cols-2 lg:grid-cols-3'
+                    : 'md:grid-cols-2 lg:grid-cols-3',
+                ]}
+              >
+                {group.items.map((work) => (
+                  <WorkCard work={work} />
+                ))}
+              </div>
+            ) : (
+              <p class="mt-6 rounded-2xl border border-dashed border-neutral-200 bg-white p-8 text-center text-sm text-neutral-500">
+                このジャンルの作品は現在準備中です。
+              </p>
+            )}
+          </section>
+        ))
+      }
+    </div>
   </div>
 </BaseLayout>
 
 <script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('.work-filter-btn');
-  const items = document.querySelectorAll<HTMLElement>('[data-work-item]');
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.category-tab');
+  const sections = document.querySelectorAll<HTMLElement>('[data-category-section]');
+  const validCategories = new Set(['all', 'programming', 'illustration', 'other']);
 
-  buttons.forEach((button) => {
-    button.addEventListener('click', () => {
-      const selected = button.dataset.workTag ?? 'all';
+  const applyCategory = (selected: string, syncUrl: boolean) => {
+    const target = validCategories.has(selected) ? selected : 'all';
 
-      buttons.forEach((btn) => {
-        const isCurrent = btn === button;
-        btn.setAttribute('aria-pressed', String(isCurrent));
-        btn.classList.toggle('bg-teal-700', isCurrent);
-        btn.classList.toggle('border-teal-700', isCurrent);
-        btn.classList.toggle('text-white', isCurrent);
-        btn.classList.toggle('bg-white', !isCurrent);
-        btn.classList.toggle('border-stone-200', !isCurrent);
-        btn.classList.toggle('text-stone-700', !isCurrent);
-      });
+    tabs.forEach((tab) => {
+      const isActive = tab.dataset.categoryTab === target;
+      tab.setAttribute('aria-selected', String(isActive));
+      tab.classList.toggle('bg-neutral-900', isActive);
+      tab.classList.toggle('border-neutral-900', isActive);
+      tab.classList.toggle('text-white', isActive);
+      tab.classList.toggle('bg-white', !isActive);
+      tab.classList.toggle('border-neutral-200', !isActive);
+      tab.classList.toggle('text-neutral-700', !isActive);
+    });
 
-      items.forEach((item) => {
-        const tags = (item.dataset.tags ?? '').split(',').filter(Boolean);
-        const visible = selected === 'all' || tags.includes(selected);
-        item.classList.toggle('hidden', !visible);
-      });
+    sections.forEach((section) => {
+      const sectionCategory = section.dataset.categorySection ?? '';
+      const visible = target === 'all' || sectionCategory === target;
+      section.classList.toggle('hidden', !visible);
+    });
+
+    if (syncUrl) {
+      const url = new URL(window.location.href);
+      if (target === 'all') {
+        url.searchParams.delete('category');
+      } else {
+        url.searchParams.set('category', target);
+      }
+      window.history.replaceState({}, '', url.toString());
+    }
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      applyCategory(tab.dataset.categoryTab ?? 'all', true);
     });
   });
+
+  const initialParam = new URLSearchParams(window.location.search).get('category');
+  if (initialParam && validCategories.has(initialParam)) {
+    applyCategory(initialParam, false);
+  }
 </script>

@@ -2,14 +2,12 @@
 
 ## 1. 概要・目的
 
-自身のプロフィール、制作実績（ポートフォリオ）、技術・日常の記事（ブログ）、および連絡手段をひとまとめにして発信する個人サイトを構築する。
+プログラミングで作った制作物、描いたイラスト、その他創作物（写真・映像・音楽など）をジャンルごとに展示し、プロフィールと SNS リンクをまとめる個人ポートフォリオサイトを構築する。
 
 ### コンセプト
-- **シンプル・高速**: 静的生成（SSG）による軽快な表示と高いメンテナンス性
-- **拡張しやすいコンテンツ管理**: Markdown ベースで制作実績・ブログ記事を追加できる構成
-- **運用コストゼロ**: GitHub Pages + GitHub Actions による自動ビルド・デプロイ
-
-- **デザイン**:デザインはモダンな美術館のようなシンプルなデザインとすること
+- **作品が主役のモノトーンギャラリー**: UI を白・黒・グレー基調に抑え、イラストや制作物の色彩・表情を引き立てる
+- **ジャンル別の最適な見せ方**: イラストは画像重視のギャラリー表示、プログラミング・その他創作は技術タグや概要が分かりやすいカード表示
+- **シンプル・高速・運用コストゼロ**: Astro による完全静的生成（SSG）と GitHub Pages + GitHub Actions による自動公開
 
 ---
 
@@ -17,37 +15,26 @@
 
 | 領域 | 採用技術 | 採用理由 |
 | --- | --- | --- |
-| フレームワーク | Astro | コンテンツ重視の静的サイトに最適、軽量な出力、Content Collections による型安全な Markdown 管理 |
-| 言語 | TypeScript（strict） | コンポーネント Props やコンテンツスキーマの型安全性確保 |
-| スタイリング | Tailwind CSS | 開発速度、レスポンシブ設計の容易さ、一貫したデザイン適用 |
-| コンテンツ管理 | Astro Content Collections（Markdown / MDX） | Git 管理下で記事・制作実績を構造化して運用可能 |
+| フレームワーク | Astro（`output: 'static'`） | 軽量な静的出力、画像最適化、Content Collections による型安全な作品管理 |
+| 言語 | TypeScript（strict） | コンポーネント Props や作品スキーマの型安全性確保 |
+| スタイリング | Tailwind CSS v4 + `@tailwindcss/typography` | モノトーン基調の一貫したレイアウトとレスポンシブ実装 |
+| コンテンツ管理 | Astro Content Collections（Markdown） | Git 管理下で作品・画像・ジャンルを構造化して運用可能 |
 | ホスティング | GitHub Pages | 無料・高信頼、リポジトリ連携が容易 |
 | CI/CD | GitHub Actions | `main` ブランチへの push 時に自動チェック・ビルド・デプロイ |
-
-### 出力モード
-- Astro の静的出力（`output: 'static'`）を使用。
-- サーバーレス関数や DB は持たず、純粋な静的ファイル（HTML / CSS / JS / 画像）を配信する。
 
 ---
 
 ## 3. サイトマップ・ページ設計
 
+※ブログ機能および独立したお問い合わせページ／フォームは持たない構成とする。SNS リンクはトップ・About・フッターに集約する。
+
 | パス | ページ名 | 主な役割・掲載内容 |
 | --- | --- | --- |
-| `/` | トップページ | ヒーロー（キャッチコピー・簡単な自己紹介）、注目 Works（最大 3 件）、最新 Blog 記事（最大 3 件）、About / Contact への導線 |
-| `/about` | プロフィール（About） | 詳細な自己紹介、経歴・活動履歴、スキルセット・使用技術、興味分野 |
-| `/works` | 制作実績一覧（Works） | 制作物カード一覧（サムネイル、タイトル、概要、使用技術タグ、公開年）、タグ／カテゴリによる整理 |
-| `/works/[slug]` | 制作実績詳細 | 制作の背景・課題、担当範囲、技術スタック、スクリーンショット、GitHub / デモ URL |
-| `/blog` | ブログ一覧（Blog） | 記事一覧（公開日、タイトル、抜粋、タグ）、新しい順に表示（下書き `draft: true` は本番非表示） |
-| `/blog/[slug]` | ブログ記事詳細 | Markdown レンダリング本文、公開日・更新日、タグ、前後記事または一覧への戻り導線 |
-| `/contact` | お問い合わせ・SNS（Contact） | SNS リンク集（GitHub, X 等）およびお問い合わせフォーム |
-| `/404` | 404 ページ | 存在しない URL アクセス時の案内・トップへの戻りリンク |
-
-### お問い合わせ機能の設計（GitHub Pages 対応）
-GitHub Pages はバックエンドを持たないため、お問い合わせは以下のいずれか（または併用）で実装する。
-
-1. **推奨案（外部フォームエンドポイント）**: Formspree や Web3Forms などの静的サイト向けフォームサービスへ `POST` 送信するフォーム UI を `/contact` に設置する（スパム対策として honeypot フィールド等を併用）。
-2. **代替案**: Google Forms への外部リンク／埋め込み、または SNS DM・公開用メールアドレス（`mailto:`）への導線。
+| `/` | トップページ | ヒーロー（キャッチコピー・概要・SNS リンク）、3 ジャンルへのショートカット、イラストギャラリー抜粋、プログラミング＆その他創作ピックアップ、About / SNS 導線 |
+| `/works` | 制作物・作品一覧（Works） | 上部タブ（`すべて` / `プログラミング` / `イラスト・絵` / `その他創作`）によるジャンル切替と、`?category=` クエリ連動。ジャンルごとに最適なカードレイアウトで表示 |
+| `/works/[slug]` | 作品詳細 | 作品画像（クリックでライトボックス拡大表示対応）、ジャンル・制作媒体・タグ・公開日、作品コメント（Markdown）、デモ／GitHub リンク。イラストは画像を最上部に配置 |
+| `/about` | プロフィール（About） | 自己紹介、SNS リンクカード一覧、スキル・制作領域、関心テーマ、活動履歴 |
+| `/404` | 404 ページ | 存在しない URL アクセス時の案内・トップ／Works への戻りリンク |
 
 ---
 
@@ -62,46 +49,39 @@ my_site/
 │   ├── design.md                # 本設計書
 │   └── tasks.md                 # 実装タスクリスト
 ├── public/
-│   ├── favicon.svg
-│   ├── og-default.png           # デフォルト OGP 画像
+│   ├── favicon.svg              # モノトーン favicon
+│   ├── og-default.png           # モノトーンデフォルト OGP 画像
 │   └── robots.txt
 ├── src/
 │   ├── assets/
-│   │   ├── profile/             # プロフィール画像
-│   │   └── works/               # 制作実績サムネイル・スクリーンショット
+│   │   └── works/               # 作品画像（astro:assets 最適化対象）
 │   ├── components/
-│   │   ├── Header.astro         # グローバルナビゲーション
-│   │   ├── Footer.astro         # コピーライト・SNSリンク
-│   │   ├── WorkCard.astro       # 制作実績カード
-│   │   ├── BlogCard.astro       # ブログ記事カード
-│   │   ├── SocialLinks.astro    # SNS アイコン・リンク一覧
-│   │   └── ContactForm.astro    # お問い合わせフォーム
+│   │   ├── Header.astro         # グローバルナビゲーション（Home / Works / About）
+│   │   ├── Footer.astro         # コピーライト・ナビ・SNS リンク
+│   │   ├── WorkCard.astro       # ジャンル別作品カード（ギャラリー型 / 詳細カード型）
+│   │   └── SocialLinks.astro    # SNS アイコン・リンク一覧（compact / cards）
 │   ├── content/
-│   │   ├── works/               # 制作実績 Markdown
-│   │   └── blog/                # ブログ記事 Markdown
-│   ├── content.config.ts        # Content Collections スキーマ定義
+│   │   └── works/               # 作品 Markdown（全ジャンル共通コレクション）
+│   ├── content.config.ts        # Content Collections スキーマ定義（works）
 │   ├── data/
-│   │   ├── site.ts              # サイト名・説明・URL・ナビ定義
-│   │   └── profile.ts           # プロフィール・スキル・SNS リンク定義
+│   │   ├── site.ts              # サイト名・説明・ナビ定義
+│   │   ├── profile.ts           # プロフィール・スキル・経歴・SNS リンク定義
+│   │   └── categories.ts        # Works ジャンル定義（programming / illustration / other）
 │   ├── layouts/
 │   │   ├── BaseLayout.astro     # HTML 骨格・SEO/OGP・Header/Footer
-│   │   └── ArticleLayout.astro  # Works / Blog 詳細ページ用レイアウト
+│   │   └── ArticleLayout.astro  # 作品詳細ページ用レイアウト（mediaFirst 切替対応）
 │   ├── utils/
 │   │   ├── url.ts               # BASE_URL 解決・アクティブ判定・日付整形
-│   │   └── content.ts           # Works / Blog 取得・下書き除外・並び替え
+│   │   └── content.ts           # Works 取得・ジャンル絞込・下書き除外・並び替え
 │   ├── pages/
 │   │   ├── index.astro
 │   │   ├── about.astro
-│   │   ├── contact.astro
 │   │   ├── 404.astro
-│   │   ├── works/
-│   │   │   ├── index.astro
-│   │   │   └── [slug].astro
-│   │   └── blog/
+│   │   └── works/
 │   │       ├── index.astro
 │   │       └── [slug].astro
 │   └── styles/
-│       └── global.css           # Tailwind 読み込み・ベーススタイル
+│       └── global.css           # Tailwind 読み込み・モノトーンベーススタイル
 ├── AGENTS.md
 ├── astro.config.mjs
 ├── package.json
@@ -112,85 +92,53 @@ my_site/
 
 ## 5. コンテンツスキーマ設計
 
-Astro Content Collections（`src/content.config.ts`）で以下のスキーマを定義する。
+Astro Content Collections（`src/content.config.ts`）で `works` コレクションを定義する。
 
-### 5.1 `works` コレクション（制作実績）
+### `works` コレクション
 
 | フィールド | 型 | 必須 | 説明 |
 | --- | --- | --- | --- |
-| `title` | `string` | 必須 | 制作物タイトル |
-| `description` | `string` | 必須 | 一覧カード・meta description 用の短い説明 |
+| `title` | `string` | 必須 | 作品タイトル |
+| `description` | `string` | 必須 | 概要・meta description 用の短い説明 |
+| `category` | `'programming' \| 'illustration' \| 'other'` | 必須 | 作品ジャンル（プログラミング / イラスト・絵 / その他創作） |
 | `publishedAt` | `date` | 必須 | 公開日または制作時期 |
-| `tags` | `string[]` | 必須 | 使用技術・カテゴリ（例: `["Astro", "TypeScript"]`） |
-| `thumbnail` | `image() \| string` | 任意 | サムネイル画像 |
+| `tags` | `string[]` | 任意（default: `[]`） | 使用技術・モチーフ・キーワードタグ |
+| `medium` | `string` | 任意 | 制作媒体・ツール表記（例: `Web App`, `Digital Illustration`, `Audio / Visual`） |
+| `thumbnail` | `image()` | 任意 | 作品画像・サムネイル（`src/assets/works/` からの相対パス） |
 | `repoUrl` | `string (url)` | 任意 | GitHub リポジトリ URL |
-| `demoUrl` | `string (url)` | 任意 | 公開サイト・デモ URL |
-| `featured` | `boolean` | 任意（default: `false`） | トップページへのピックアップ表示フラグ |
-| `draft` | `boolean` | 任意（default: `false`） | 下書きフラグ（本番ビルド除外） |
-
-### 5.2 `blog` コレクション（ブログ記事）
-
-| フィールド | 型 | 必須 | 説明 |
-| --- | --- | --- | --- |
-| `title` | `string` | 必須 | 記事タイトル |
-| `description` | `string` | 必須 | 記事の要約・meta description |
-| `publishedAt` | `date` | 必須 | 公開日 |
-| `updatedAt` | `date` | 任意 | 最終更新日 |
-| `tags` | `string[]` | 任意（default: `[]`） | 記事タグ |
+| `demoUrl` | `string (url)` | 任意 | 公開サイト・デモ・外部作品 URL |
+| `featured` | `boolean` | 任意（default: `false`） | ピックアップ表示フラグ |
 | `draft` | `boolean` | 任意（default: `false`） | 下書きフラグ（本番ビルド除外） |
 
 ---
 
 ## 6. UI / デザイン・非機能要件
 
-### レイアウト・レスポンシブ
-- 最大コンテンツ幅を `max-w-4xl`〜`max-w-5xl` 程度に収め、可読性を重視する。
-- ブレークポイントはモバイル（`< 640px`）、タブレット（`640px〜1024px`）、デスクトップ（`>= 1024px`）で破綻しない設計にする。
-- モバイル画面ではヘッダーナビゲーションが折り返し・メニュー展開等で操作しやすいようにする。
+### デザインシステム（モノトーンギャラリー）
+- 背景: `#fafafa`（`neutral-50`）、サーフェス: `#ffffff`
+- テキスト: `#171717`（`neutral-900`） / サブテキスト: `#525252`（`neutral-600`）
+- ボーダー: `#e5e5e5`（`neutral-200`）
+- アクセント / アクティブ状態: `#171717`（漆黒）により UI の色を抑え、作品画像が最も映える構成にする。
 
-### アクセシビリティ・SEO
-- 全ページで `<title>`、`<meta name="description">`、OGP（`og:title`, `og:description`, `og:type`, `og:image`, `og:url`）、canonical URL を出力する。
-- `@astrojs/sitemap` によるサイトマップ生成と `public/robots.txt` を配置する。
-- キーボードフォーカス時のアウトラインを維持し、画像には適切な `alt` 属性を付与する。
-- ブログ本文・制作実績詳細の Markdown 表示には読みやすいタイポグラフィ（`@tailwindcss/typography` または専用スタイル）を適用する。
+### ジャンル別の表示仕様
+- **イラスト・絵（`illustration`）**: 4:5 比率のギャラリーカードで画像を大きく見せ、タイトルと制作年/媒体を控えめに添える。詳細ページでは画像を最上部に配置し、クリックで `<dialog>` によるライトボックス拡大表示が可能。
+- **プログラミング（`programming`） / その他創作（`other`）**: 16:9 サムネイル＋媒体ラベル＋タイトル＋概要＋タグ一覧のカード形式。詳細ページではデモ／GitHub リンクと解説本文を表示。
 
-### パフォーマンス
-- 画像は Astro の `<Image />` 最適化を活用し、不要なクライアント JS を最小化する。
-- Lighthouse（Performance / Accessibility / Best Practices / SEO）で高スコア（90 以上目安）を目指す。
+### アクセシビリティ・SEO・パフォーマンス
+- 全ページで `<title>`, `meta description`, OGP, Twitter Card, canonical URL を出力し、`@astrojs/sitemap` と `public/robots.txt` を配置。
+- 画像は Astro の `<Image />` で WebP 最適化・レスポンシブ `widths` を自動生成する。
 
 ---
 
 ## 7. デプロイ・CI/CD 設計（GitHub Pages）
 
-### `astro.config.mjs` の設定方針
-- **ユーザーサイト（`https://<username>.github.io`）またはカスタムドメインの場合**:
-  - `site: 'https://<username>.github.io'`（またはカスタムドメイン）
-  - `base` は指定不要（`/`）
-- **プロジェクトサイト（`https://<username>.github.io/<repo>/`）の場合**:
-  - `site: 'https://<username>.github.io'`
-  - `base: '/<repo>'`
-  - 内部リンク生成用のヘルパー関数を用意し、サブパス環境でもリンク切れしないようにする。
-
-### GitHub Actions ワークフロー（`.github/workflows/deploy.yml`）
-- トリガー: `main` ブランチへの push および手動実行（`workflow_dispatch`）
-- 処理フロー:
-  1. リポジトリチェックアウト & Node.js セットアップ
-  2. `npm ci`
-  3. `npx astro check`（型・テンプレート検証）
-  4. `npm run build`（`dist/` 生成）
-  5. `actions/upload-pages-artifact` → `actions/deploy-pages` で GitHub Pages へ公開
+- 公開 URL: `https://mskk0803.github.io/my_site/`
+- `astro.config.mjs`: `site: 'https://mskk0803.github.io'`, `base: '/my_site'`, `output: 'static'`
+- `.github/workflows/deploy.yml`: `main` push / 手動実行時に `npm ci` → `npx astro check` → `npm run build` → `actions/upload-pages-artifact` → `actions/deploy-pages`
 
 ---
 
-## 8. 設定確定項目・今後のカスタマイズ項目
+## 8. 今後のカスタマイズ項目
 
-### 確定・反映済み
-- [x] GitHub ユーザー名および公開 URL 形態: `mskk0803` / プロジェクトサイト（`https://mskk0803.github.io/my_site/`、`base: '/my_site'`）
-- [x] サイトタイトル・著者名の初期値: `mskk0803 — Portfolio & Blog`（`src/data/site.ts` / `src/data/profile.ts` で随時変更可能）
-- [x] デザインの雰囲気・カラーパレット: 温かみのあるニュートラル背景（`stone-50`）＋深いティールアクセント（`teal-700`）
-- [x] お問い合わせフォーム方式: 静的サイト向け外部フォームエンドポイント方式（`src/data/profile.ts` の `contact.formEndpoint` 設定で即時有効化、未設定時は案内＋SNS 導線を表示）
-
-### 今後必要に応じてカスタマイズする項目
-- [ ] プロフィール詳細・SNS リンク追加（X / Zenn 等）を `src/data/profile.ts` に反映
-- [ ] `src/data/profile.ts` の `contact.formEndpoint` に Formspree 等のフォーム URL を設定
-- [ ] サンプルの制作実績・ブログ記事を実データに差し替え・追記
+- [ ] 実際の作品画像（`src/assets/works/`）と作品 Markdown（`src/content/works/`）への差し替え・追加
+- [ ] `src/data/profile.ts` に X / Instagram / pixiv 等の SNS リンクや自身のプロフィール文を反映

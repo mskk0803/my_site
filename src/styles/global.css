@@ -12,42 +12,42 @@
       "Yu Gothic UI",
       "Meiryo",
       sans-serif;
-    background-color: #fafaf9;
-    color: #1c1917;
+    background-color: #fafafa;
+    color: #171717;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   :focus-visible {
-    outline: 2px solid #0f766e;
+    outline: 2px solid #171717;
     outline-offset: 2px;
   }
 }
 
-.bg-hero-grid {
-  background-image: radial-gradient(rgba(15, 118, 110, 0.12) 1px, transparent 1px);
+.bg-gallery-grid {
+  background-image: radial-gradient(rgba(23, 23, 23, 0.08) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
 .prose {
-  --tw-prose-body: #292524;
-  --tw-prose-headings: #1c1917;
-  --tw-prose-links: #0f766e;
-  --tw-prose-bold: #1c1917;
-  --tw-prose-quotes: #44403c;
-  --tw-prose-quote-borders: #0f766e;
-  --tw-prose-code: #0f766e;
-  --tw-prose-pre-bg: #1c1917;
-  --tw-prose-pre-code: #f5f5f4;
+  --tw-prose-body: #262626;
+  --tw-prose-headings: #171717;
+  --tw-prose-links: #171717;
+  --tw-prose-bold: #171717;
+  --tw-prose-quotes: #525252;
+  --tw-prose-quote-borders: #171717;
+  --tw-prose-code: #171717;
+  --tw-prose-pre-bg: #171717;
+  --tw-prose-pre-code: #fafafa;
 }
 
 .prose pre {
   border-radius: 0.75rem;
-  border: 1px solid #292524;
+  border: 1px solid #262626;
 }
 
 .prose :not(pre) > code {
-  background-color: #f0fdfa;
+  background-color: #f5f5f5;
   padding: 0.125rem 0.375rem;
   border-radius: 0.375rem;
   font-weight: 500;

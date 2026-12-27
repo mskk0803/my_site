@@ -5,9 +5,9 @@ export interface NavItem {
 
 export const SITE = {
   title: 'mskk0803',
-  fullTitle: 'mskk0803 — Portfolio & Blog',
+  fullTitle: 'mskk0803 — Portfolio',
   description:
-    'Web 開発の制作実績・技術メモ・プロフィールをまとめた個人ポートフォリオ兼ブログサイトです。',
+    'プログラミング制作物・イラスト・その他創作をまとめた個人ポートフォリオサイトです。',
   author: 'mskk0803',
   lang: 'ja',
   ogImage: '/og-default.png',
@@ -16,8 +16,6 @@ export const SITE = {
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
   { label: 'Works', href: '/works' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'About', href: '/about' },
 ];

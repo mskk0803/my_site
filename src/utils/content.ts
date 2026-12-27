@@ -1,7 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import type { WorkCategory } from '../data/categories';
 
 export type WorkEntry = CollectionEntry<'works'>;
-export type BlogEntry = CollectionEntry<'blog'>;
 
 function isPublished(draft: boolean): boolean {
   return import.meta.env.DEV ? true : !draft;
@@ -18,10 +18,17 @@ export async function getPublishedWorks(): Promise<WorkEntry[]> {
 }
 
 /**
- * トップページ向けのピックアップ制作実績を取得します。
- * featured フラグ付きを優先し、不足分は新しい順で補完します。
+ * 指定ジャンルの公開作品を公開日降順で取得します。
  */
-export async function getFeaturedWorks(limit = 3): Promise<WorkEntry[]> {
+export async function getWorksByCategory(category: WorkCategory): Promise<WorkEntry[]> {
+  const works = await getPublishedWorks();
+  return works.filter((work) => work.data.category === category);
+}
+
+/**
+ * トップページ向けのピックアップ作品を取得します。
+ */
+export async function getFeaturedWorks(limit = 6): Promise<WorkEntry[]> {
   const works = await getPublishedWorks();
   const featured = works.filter((work) => work.data.featured);
   if (featured.length >= limit) {
@@ -29,14 +36,4 @@ export async function getFeaturedWorks(limit = 3): Promise<WorkEntry[]> {
   }
   const rest = works.filter((work) => !work.data.featured);
   return [...featured, ...rest].slice(0, limit);
-}
-
-/**
- * 公開対象のブログ記事を公開日降順で取得します。
- */
-export async function getPublishedPosts(): Promise<BlogEntry[]> {
-  const entries = await getCollection('blog', ({ data }) => isPublished(data.draft));
-  return entries.sort(
-    (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime(),
-  );
 }
