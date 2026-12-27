@@ -81,9 +81,11 @@ const groupedWorks = WORK_CATEGORIES.map((category) => ({
               <div
                 class:list={[
                   'mt-7 grid gap-6',
-                  group.id === 'illustration'
-                    ? 'sm:grid-cols-2 lg:grid-cols-3'
-                    : 'md:grid-cols-2 lg:grid-cols-3',
+                  group.id === 'illustration' && group.items.length <= 2
+                    ? 'sm:grid-cols-2'
+                    : group.id === 'illustration'
+                      ? 'sm:grid-cols-2 lg:grid-cols-3'
+                      : 'md:grid-cols-2 lg:grid-cols-3',
                 ]}
               >
                 {group.items.map((work) => (

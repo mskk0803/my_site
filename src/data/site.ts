@@ -4,11 +4,11 @@ export interface NavItem {
 }
 
 export const SITE = {
-  title: 'mskk0803',
-  fullTitle: 'mskk0803 — Portfolio',
+  title: '踊り子草（sakupi）',
+  fullTitle: '踊り子草（sakupi） — Portfolio',
   description:
     'プログラミング制作物・イラスト・その他創作をまとめた個人ポートフォリオサイトです。',
-  author: 'mskk0803',
+  author: '踊り子草（sakupi）',
   lang: 'ja',
   ogImage: '/og-default.png',
   copyrightStartYear: 2026,

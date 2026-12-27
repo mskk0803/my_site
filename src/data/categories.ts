@@ -9,13 +9,13 @@ export const WORK_CATEGORIES = [
     id: 'illustration',
     label: 'イラスト・絵',
     enLabel: 'Illustration',
-    description: 'デジタルイラストや色彩・風景などの描いた作品',
+    description: 'イラストや色彩・風景などの描いた作品',
   },
   {
     id: 'other',
     label: 'その他創作',
     enLabel: 'Other Works',
-    description: '写真・映像・音楽などジャンル横断の創作物',
+    description: '写真・映像・音楽・文書などジャンル横断の創作物',
   },
 ] as const;
 
