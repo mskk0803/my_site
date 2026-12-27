@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import siteIcon from '../assets/site-icon.png';
 import { NAV_ITEMS, SITE } from '../data/site';
 import { isActivePath, withBase } from '../utils/url';
 
@@ -11,12 +13,13 @@ const currentPathname = Astro.url.pathname;
       href={withBase('/')}
       class="group inline-flex items-center gap-2.5 text-base font-bold tracking-tight text-neutral-900"
     >
-      <span
-        class="flex h-8 w-8 items-center justify-center rounded-lg bg-neutral-900 text-sm font-bold text-neutral-50 transition group-hover:bg-neutral-700"
-        aria-hidden="true"
-      >
-        M
-      </span>
+      <Image
+        src={siteIcon}
+        alt=""
+        width={36}
+        height={36}
+        class="h-9 w-9 rounded-lg border border-neutral-200 bg-white object-cover transition group-hover:border-neutral-400"
+      />
       <span>{SITE.title}</span>
     </a>
 

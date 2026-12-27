@@ -49,11 +49,13 @@ my_site/
 │   ├── design.md                # 本設計書
 │   └── tasks.md                 # 実装タスクリスト
 ├── public/
-│   ├── favicon.svg              # モノトーン favicon
+│   ├── favicon.png              # サイトファビコン（64x64）
+│   ├── apple-touch-icon.png     # Apple Touch Icon（180x180）
 │   ├── og-default.png           # モノトーンデフォルト OGP 画像
 │   └── robots.txt
 ├── src/
 │   ├── assets/
+│   │   ├── site-icon.png        # サイト共通アイコン画像
 │   │   └── works/               # 作品画像（astro:assets 最適化対象）
 │   ├── components/
 │   │   ├── Header.astro         # グローバルナビゲーション（Home / Works / About）
