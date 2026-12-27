@@ -38,7 +38,7 @@ export const PROFILE = {
   skills: [
     {
       category: 'Programming',
-      items: ['Astro', 'TypeScript', 'HTML / CSS', 'Tailwind CSS', 'React', 'Node.js'],
+      items: ['Ruby', 'TypeScript', 'HTML / CSS', 'Tailwind CSS', 'React', 'Node.js', 'Java'],
     },
     {
       category: 'Illustration & Creative',

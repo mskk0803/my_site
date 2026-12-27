@@ -2,8 +2,8 @@
 title: "Lost Planet"
 description: "「誰かの忘れ物が、あなたの星になる。」宇宙を漂うガラクタを拾い集め、自分だけの小さな惑星を編む癒し系収集 Web ゲーム。"
 category: "programming"
-publishedAt: 2026-12-27
-tags: ["React", "TypeScript", "Canvas", "Ruby on Rails", "PostgreSQL", "Vercel", "Render"]
+publishedAt: 2026-12-26
+tags: ["React", "TypeScript", "Canvas", "Vercel"]
 medium: "Web Game / Full-Stack"
 thumbnail: "../../assets/works/lost-planet.png"
 demoUrl: "https://lost-planet-eight.vercel.app/"
@@ -31,20 +31,14 @@ draft: false
   - すべてのパーツに 1 行のフレーバーテキストを添え、集めるたびに物語が広がる図鑑体験を設計
 - **鑑賞・共有機能**
   - 作成した惑星に名前をつけて保存・鑑賞できるほか、共有 URL から自分の惑星や図鑑の達成状況を閲覧専用ページとしてシェア可能
-- **ゲストログイン / アカウント認証**
-  - 登録不要ですぐ遊べるゲストログインと、データを継続保存できるアカウントログイン（JWT 認証）に対応
+
 
 ## 技術スタック・構成
 
 | 領域 | 採用技術 |
 | --- | --- |
 | フロントエンド | React / TypeScript / HTML5 Canvas 2D / Pointer Events |
-| バックエンド | Ruby on Rails（REST API `/api/v1`・JWT 認証） |
-| データベース | PostgreSQL（Neon） |
-| インフラ・デプロイ | Vercel（Frontend） / Render（Backend） |
 
 ## 設計・実装のポイント
 
 - **UI とゲーム描画の責務分離**: React 側でタイトル・タイマー・図鑑・鑑賞モーダルを管理し、HTML5 Canvas 2D 側でゲームループと Pointer Events による物理的な吸着・剥離インタラクションを分離して実装しました。
-- **シンプルかつ拡張しやすい DB 設計**: `users`・`parts`・`user_parts`（複合ユニーク制約付き）・`planets` の 4 テーブルで構成し、惑星上のパーツ配置（角度・距離・回転・スケール）は `jsonb` カラムで柔軟に保存・復元できるようにしています。
-- **URL 共有を見据えた API 設計**: ユーザーごと・惑星ごとに共有用 `share_id` を発行し、未ログインでも閲覧専用の図鑑・惑星鑑賞ページへアクセスできる構成としました。
