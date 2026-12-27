@@ -79,5 +79,11 @@ export const PROFILE = {
       url: 'https://github.com/mskk0803',
       icon: 'github',
     },
+    {
+      name: 'X',
+      handle: '@odorikosouex',
+      url: 'https://x.com/odorikosouex',
+      icon: 'x',
+    },
   ] satisfies readonly SocialLink[],
 } as const;
