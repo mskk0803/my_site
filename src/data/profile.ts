@@ -42,7 +42,7 @@ export const PROFILE = {
     },
     {
       category: 'Illustration & Creative',
-      items: ['Digital Illustration', 'Color Study', 'Character / Landscape', 'Visual Direction'],
+      items: ['Analog Illustration', 'Color Study', 'Landscape', 'Visual Direction'],
     },
     {
       category: 'Tools & Workflow',
