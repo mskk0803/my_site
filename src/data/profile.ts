@@ -2,7 +2,7 @@ export interface SocialLink {
   name: string;
   handle: string;
   url: string;
-  icon: 'github' | 'x' | 'instagram' | 'pixiv' | 'youtube' | 'mail';
+  icon: 'github' | 'x' | 'note' | 'instagram' | 'pixiv' | 'youtube' | 'mail';
 }
 
 export interface SkillGroup {
@@ -84,6 +84,18 @@ export const PROFILE = {
       handle: '@odorikosouex',
       url: 'https://x.com/odorikosouex',
       icon: 'x',
+    },
+    {
+      name: 'note (@odorikosouex)',
+      handle: 'note.com/odorikosouex',
+      url: 'https://note.com/odorikosouex',
+      icon: 'note',
+    },
+    {
+      name: 'note (@odorikosousaku)',
+      handle: 'note.com/odorikosousaku',
+      url: 'https://note.com/odorikosousaku',
+      icon: 'note',
     },
   ] satisfies readonly SocialLink[],
 } as const;
